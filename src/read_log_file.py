@@ -2,12 +2,12 @@
 
 import os
 
-print(os.path)
 
-with open("app_log.txt") as file:
-    print("hello")
+with open("./data/app_log.txt", "r") as file:
     for line in file:
         if "WARNING" in line:
-            print(line)
-            with open('../data/warnings.txt') as warning_file:
+            with open('./data/warnings.txt', 'a') as warning_file:
                 warning_file.write(line)
+        if "ERROR" in line:
+            with open('./data/errors.txt', 'a') as error_file:
+                error_file.write(line)
